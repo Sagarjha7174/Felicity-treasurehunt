@@ -1,0 +1,438 @@
+/* Force yellow background for Navbar and DashNav */
+.navbar, .dashnav {
+  background: #2a1612 !important;
+  background-color: #2a1612 !important;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme configuration */
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+.dark {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 0, 0, 0;
+  --background-end-rgb: 0, 0, 0;
+}
+
+/* Default to dark mode color scheme */
+html {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+/* Custom font imports */
+@font-face {
+  font-family: 'Ghost Smoke';
+  src: url('/Ghost Smoke TTF Demo.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MyScars';
+  src: url('/myscars_tt.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Proxima Nova';
+  src: url('/Proxima Nova Condensed Regular.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Epical Comeback Personal Use';
+  src: url('/EpicalComebackPersonalUseOn-rgP6x.woff') format('woff');
+  font-display: swap;
+}
+
+/* Global utility classes */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 5s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Custom scrollbar for better UX */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* Smooth animations */
+* {
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, 
+              border-color 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dark .card-hover:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Button animations */
+.btn-hover {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-hover:hover::before {
+  left: 100%;
+}
+
+.btn-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Form styling */
+.form-input {
+  @apply w-full px-4 py-2 border border-gray-300 dark:border-gray-600 
+         rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+         dark:bg-gray-700 dark:text-white transition-all duration-200;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2;
+}
+
+/* Toast notifications positioning */
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 9999;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card-hover:hover {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility classes for spacing */
+.section-padding {
+  @apply py-16 px-4;
+}
+
+.container-width {
+  @apply max-w-7xl mx-auto;
+}
+
+/* Error states */
+.error-input {
+  @apply border-red-500 focus:ring-red-500 focus:border-red-500;
+}
+
+.error-text {
+  @apply text-red-600 dark:text-red-400 text-sm mt-1;
+}
+
+/* Success states */
+.success-input {
+  @apply border-green-500 focus:ring-green-500 focus:border-green-500;
+}
+
+.success-text {
+  @apply text-green-600 dark:text-green-400 text-sm mt-1;
+}
+@font-face {
+  font-family: 'InfiniumFont';
+  src: url('../../public/NasalizationRg.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ==================== MAP OPENING ANIMATIONS ==================== */
+
+/* Enhanced map fold open with bounce and glow */
+@keyframes mapFoldOpenBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+    filter: drop-shadow(0 0 0px rgba(232, 122, 144, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(232, 122, 144, 0.6));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 20px rgba(232, 122, 144, 0.3));
+  }
+}
+
+/* Seal spin and dissolve */
+@keyframes sealDissolve {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(-180deg);
+  }
+}
+
+/* Light beam pulse glow */
+@keyframes lightBeamPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+    filter: blur(60px);
+  }
+}
+
+/* Center light expansion */
+@keyframes centerLightExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+    filter: blur(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(50px);
+  }
+}
+
+/* Map sparkle effect */
+@keyframes mapSparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* SVG stroke animation - path draw */
+@keyframes strokeDraw {
+  from {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Fold shadow intensity */
+@keyframes foldShadowGrow {
+  0% {
+    box-shadow: 0 0 0px rgba(0, 0, 0, 0);
+  }
+  50% {
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+  }
+  100% {
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* Center seal glow before dissolve */
+@keyframes sealGlowIntensity {
+  0% {
+    filter: drop-shadow(0 0 10px rgba(232, 122, 144, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 40px rgba(232, 122, 144, 1)) drop-shadow(0 0 80px rgba(232, 122, 144, 0.6));
+  }
+  100% {
+    filter: drop-shadow(0 0 0px rgba(232, 122, 144, 0));
+  }
+}
+
+/* Map fold spring entry with overshoot */
+@keyframes mapFoldSpring {
+  0% {
+    transform: scale(0) rotateX(180deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+/* Utility animation classes for map */
+.animate-map-fold-bounce {
+  animation: mapFoldOpenBounce 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-seal-dissolve {
+  animation: sealDissolve 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-light-beam-pulse {
+  animation: lightBeamPulse 2s ease-in-out;
+}
+
+.animate-center-light {
+  animation: centerLightExpand 1.8s ease-out;
+}
+
+.animate-map-sparkle {
+  animation: mapSparkle 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-fold-shadow {
+  animation: foldShadowGrow 1.5s ease-in-out;
+}
+
+.animate-seal-glow {
+  animation: sealGlowIntensity 1.2s ease-in-out;
+}
+
+.animate-map-fold-spring {
+  animation: mapFoldSpring 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Sparkle burst expansion */
+@keyframes sparkleExpand {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sparkleX, 200px), var(--sparkleY, 0)) scale(0);
+  }
+}
